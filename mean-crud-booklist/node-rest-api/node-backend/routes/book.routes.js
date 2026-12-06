@@ -24,4 +24,17 @@ bookRoute.route('/add-book').post((req, res) => {
     console.error(`Could not save book: ${error}`);
   })
 })
+
+// Delete a book
+bookRoute.route('/delete-book/:id').delete((req, res) => {
+  console.log(`Preparing to delete: ${req.params.id}`);
+  Book.findByIdAndDelete(req.params.id).then(() => {
+    console.lot('Book deleted successfully');
+    res.status(200);
+  })
+  .catch((error) => {
+    console.error(`Could not delete book: ${error}`);
+  })
+})
+
 module.exports = bookRoute;
